@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demostración interactiva con datos ficticios: consulta y pago de adeudos por WhatsApp con panel de cobranza en tiempo real. Por Monarka TECH.">
+<title>Monarka Recauda · Demostración</title>
+<style>
+:root{
+  --ink:#14213d; --muted:#5b6478; --line:#e3e6ee; --bg:#f3f4f8; --card:#fff;
+  --brand:#6d3fd1; --brand-2:#8b5cf6; --brand-soft:#ece5fb;
+  --ok:#15803d; --ok-soft:#dcfce7; --warn:#a16207; --warn-soft:#fef3c7;
+  --info:#1d4ed8; --info-soft:#dbeafe; --bad:#b91c1c; --bad-soft:#fee2e2; --gray:#475569; --gray-soft:#e2e8f0;
+  --wa-head:#075e54; --wa-bg:#efe7dd; --wa-out:#d9fdd3; --wa-btn:#027eb5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+button{font:inherit;cursor:pointer}
+.topbar{height:58px;display:flex;align-items:center;gap:14px;padding:0 22px;background:#14132b;color:#fff}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px}
+.logo small{display:block;font-weight:400;font-size:11px;opacity:.7;letter-spacing:.04em}
+.sep{width:1px;height:30px;background:rgba(255,255,255,.2)}
+.muni{font-size:13px;line-height:1.2}.muni b{display:block;font-size:14px}
+.demo-badge{background:#facc15;color:#422006;font-weight:700;font-size:11px;padding:4px 9px;border-radius:99px;letter-spacing:.04em}
+.top-actions{margin-left:auto;display:flex;gap:8px}
+.tbtn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 12px;font-size:13px}
+.tbtn:hover{background:rgba(255,255,255,.2)}
+main{display:grid;grid-template-columns:380px minmax(0,1fr);gap:22px;padding:18px 22px 22px;align-items:start}
+
+/* ---------- Teléfono ---------- */
+.phone-wrap{position:sticky;top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.phone{width:360px;height:min(740px,calc(100vh - 110px));min-height:600px;background:#0d0d10;border-radius:46px;padding:11px;box-shadow:0 20px 50px rgba(20,19,43,.35)}
+.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:var(--wa-bg);display:flex;flex-direction:column}
+.status{height:30px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:12px;font-weight:600;background:var(--wa-head);color:#fff}
+.wa-head{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--wa-head);color:#fff}
+.avatar{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wa-name{font-weight:600;font-size:14px;display:flex;align-items:center;gap:4px}
+.wa-sub{font-size:11.5px;opacity:.85}
+.chat{flex:1;overflow-y:auto;padding:10px 10px 6px;display:flex;flex-direction:column;gap:6px;
+  background-color:var(--wa-bg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.daychip{align-self:center;background:#fff;color:var(--muted);font-size:11px;padding:3px 10px;border-radius:7px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.e2e{align-self:center;background:#fdf4c5;color:#54480f;font-size:11px;padding:6px 10px;border-radius:7px;text-align:center;max-width:270px}
+.msg{max-width:84%;padding:6px 9px 16px;border-radius:9px;position:relative;font-size:13.5px;line-height:1.38;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:pop .18s ease-out;word-wrap:break-word}
+.msg.in{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.msg.out{align-self:flex-end;background:var(--wa-out);border-top-right-radius:2px}
+.msg .t{position:absolute;right:8px;bottom:3px;font-size:10px;color:#8696a0}
+.msg.out .t::after{content:" ✓✓";color:#53bdeb}
+.msg small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.msg.tpl{border-left:3px solid var(--brand)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.btns{align-self:flex-start;display:flex;flex-direction:column;gap:4px;width:84%;margin-top:-2px}
+.btns button{background:#fff;border:0;border-radius:8px;padding:8px;color:var(--wa-btn);font-weight:600;font-size:13px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.btns button:hover:not(:disabled){background:#f2f8fb}
+.btns button:disabled{color:#a8b3ba;cursor:default}
+.typing{align-self:flex-start;background:#fff;border-radius:9px;padding:10px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa5ad;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.debt{background:#f6f3fe;border:1px solid #e0d6fa;border-radius:8px;padding:8px 10px;margin:6px 0 2px}
+.debt-h{font-weight:700;margin-bottom:4px}
+.debt .row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:2px 0}
+.debt .row span{color:var(--muted)}
+.debt .total{border-top:1px dashed #cfc2f3;margin-top:4px;padding-top:5px;font-size:14px}
+.debt .total b{color:var(--brand)}
+.paylink{display:flex;align-items:center;gap:6px;margin-top:6px;padding:7px 9px;border-radius:8px;background:#eef6fb;color:var(--wa-btn);font-weight:600;font-size:12.5px;text-decoration:none;cursor:pointer;border:1px solid #d3e8f3}
+.paylink:hover{background:#e1f0f8}
+.docfile{display:flex;align-items:center;gap:8px;background:#f2f4f5;border-radius:7px;padding:8px;margin-top:4px;font-size:12.5px}
+.docfile .ic{width:30px;height:36px;background:#e74c3c;color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;border-radius:3px}
+.composer{flex:none;display:flex;gap:6px;padding:7px 8px 14px;background:#f0f0f0}
+.composer input{flex:1;border:0;border-radius:20px;padding:10px 14px;font:inherit;font-size:13.5px;outline:none}
+.composer button{width:40px;height:40px;border-radius:50%;border:0;background:#00a884;color:#fff;display:grid;place-items:center}
+.notif{position:absolute;left:10px;right:10px;top:-120px;z-index:30;background:rgba(250,250,252,.97);border-radius:16px;padding:10px 13px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:top .35s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
+.notif.show{top:36px}
+.n-app{font-size:11px;color:var(--muted);margin-bottom:2px}
+.n-txt{font-size:13px}
+.sheet{position:absolute;inset:0;z-index:20;background:#fff;transform:translateY(100%);transition:transform .35s ease;display:flex;flex-direction:column}
+.sheet.show{transform:none}
+.sheet-bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:38px 14px 10px;background:#f6f7f9;border-bottom:1px solid var(--line);font-size:12.5px;color:#334155}
+.sheet-bar .x{border:0;background:none;font-size:17px;color:var(--muted)}
+.sheet-body{flex:1;overflow-y:auto;padding:18px 18px}
+.co-merchant{font-weight:600;color:var(--muted);font-size:13px}
+.co-amount{font-size:32px;font-weight:700;margin:4px 0 2px}
+.co-sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+.pay{width:100%;border-radius:9px;padding:11px;font-weight:600;font-size:14px;margin-bottom:8px}
+.pay.apple{background:#000;color:#fff;border:0}
+.pay.gpay{background:#fff;color:#202124;border:1px solid #dadce0}
+.pay.card{background:var(--brand);color:#fff;border:0;margin-top:6px}
+.or{text-align:center;color:var(--muted);font-size:12px;margin:8px 0}
+.sheet label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.sheet label input{display:block;width:100%;margin-top:3px;border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;font-size:13.5px;color:var(--ink);background:#fafbfc}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.co-foot{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.4}
+.proc{position:absolute;inset:0;background:rgba(255,255,255,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:600;z-index:2}
+.proc.show{display:flex}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--brand-soft);border-top-color:var(--brand);animation:rot .8s linear infinite}
+.okmark{width:54px;height:54px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:28px}
+@keyframes rot{to{transform:rotate(360deg)}}
+.rc{position:relative;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:hidden}
+.rc::before{content:"DEMO";position:absolute;right:-8px;top:40%;transform:rotate(-25deg);font-size:64px;font-weight:800;color:rgba(109,63,209,.07)}
+.rc h3{margin:0 0 2px;font-size:15px}.rc .muted{color:var(--muted);font-size:12px}
+.rc .row{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px solid #f0f1f5}
+.rc .row span{color:var(--muted)}
+.rc .big{font-size:20px;font-weight:700;color:var(--ok)}
+.rc-qr{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:11px;color:var(--muted)}
+.start{position:absolute;inset:0;z-index:25;background:linear-gradient(160deg,#1d1a44,#3b2483 60%,#6d3fd1);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:14px;transition:opacity .35s}
+.start.hide{opacity:0;pointer-events:none}
+.start h2{margin:0;font-size:21px;line-height:1.2}
+.start p{margin:0;font-size:13px;opacity:.85}
+.poster{background:#fff;border-radius:14px;padding:12px}
+.start .sbtn{width:100%;border:0;border-radius:10px;padding:11px;font-weight:600}
+.sbtn.primary{background:#25d366;color:#05301b}
+.sbtn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.phone-caption{font-size:12px;color:var(--muted)}
+
+/* ---------- Panel ---------- */
+.dash{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin:0 0 10px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card h3 .hint{font-weight:400;color:var(--muted);font-size:12px}
+.flow{display:flex;align-items:center;gap:6px}
+.node{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 8px;text-align:center;background:#fafbfd;transition:all .25s}
+.node b{display:block;font-size:12.5px}
+.node span{font-size:11px;color:var(--muted)}
+.node.lit{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px rgba(109,63,209,.15)}
+.arrow{color:#b5bccb;flex:none}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:box-shadow .3s}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:11.5px;color:var(--ok);margin-top:2px}
+.kpi.flash{box-shadow:0 0 0 3px rgba(21,128,61,.25)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+#chart{width:100%;height:auto;display:block}
+#chart .grid{stroke:#eef0f4}
+#chart .ax{fill:#8a93a6;font-size:11px}
+#chart .bar{fill:#cdbcf6}
+#chart .bar.today{fill:var(--brand)}
+.log{list-style:none;margin:0;padding:0;height:220px;overflow-y:auto;font-size:12.5px}
+.log li{display:grid;grid-template-columns:58px 1fr;gap:6px;padding:6px 0;border-bottom:1px solid #f0f1f5;animation:pop .2s}
+.log time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.5px}
+.log .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;margin-right:4px}
+.tag.ia{background:var(--brand-soft);color:var(--brand)}
+.tag.sec{background:var(--bad-soft);color:var(--bad)}
+.tag.pay{background:var(--ok-soft);color:var(--ok)}
+.tag.sys{background:var(--info-soft);color:var(--info)}
+.tag.cmp{background:var(--warn-soft);color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:7px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #f0f1f5}
+td.num{font-variant-numeric:tabular-nums}
+tr.changed td{animation:rowflash 1.6s}
+@keyframes rowflash{0%{background:#fff7d1}100%{background:transparent}}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.b-warn{background:var(--warn-soft);color:var(--warn)}.b-info{background:var(--info-soft);color:var(--info)}
+.b-ok{background:var(--ok-soft);color:var(--ok)}.b-bad{background:var(--bad-soft);color:var(--bad)}
+.b-brand{background:var(--brand-soft);color:var(--brand)}.b-gray{background:var(--gray-soft);color:var(--gray)}
+.pbtn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:8px 13px;font-weight:600;font-size:13px}
+.pbtn:hover{background:#5b31b8}
+.pbtn:disabled{background:#b9a7e8;cursor:default}
+.foot-note{font-size:11.5px;color:var(--muted)}
+
+/* Guion */
+.guide{position:fixed;right:18px;bottom:18px;width:300px;background:#14132b;color:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:50;overflow:hidden}
+.guide-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.guide ol{margin:0;padding:0 14px 12px;list-style:none;counter-reset:s}
+.guide li{counter-increment:s;position:relative;padding:5px 0 5px 28px;font-size:12.5px;opacity:.75}
+.guide li::before{content:counter(s);position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:11px}
+.guide li.done{opacity:1}
+.guide li.done::before{content:"✓";background:#22c55e;color:#05301b;font-weight:700}
+.guide li em{display:block;font-style:normal;opacity:.65;font-size:11.5px}
+.guide.min ol{display:none}
+
+/* Modal campaña */
+.modal{position:fixed;inset:0;background:rgba(15,14,35,.5);display:none;align-items:center;justify-content:center;z-index:60}
+.modal.show{display:flex}
+.mbox{background:#fff;border-radius:14px;width:min(560px,92vw);padding:20px 22px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h2{margin:0 0 4px;font-size:18px}
+.mbox p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f0f1f5;font-size:13px}
+.preview{background:var(--wa-bg);border-radius:10px;padding:10px;margin:12px 0}
+.preview .msg{max-width:100%}
+.mact{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.sbtn2{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-weight:600;font-size:13px}
+
+.back{color:#c4b5fd;text-decoration:none;font-size:13px;white-space:nowrap}
+.back:hover{color:#fff}
+.table-card{overflow-x:auto}
+@media (max-width:1100px){main{grid-template-columns:minmax(0,1fr)}.phone-wrap{position:static}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .topbar{flex-wrap:wrap;height:auto;padding:10px 14px;gap:8px}
+  .sep,.muni{display:none}
+  .top-actions{margin-left:0;width:100%}
+  #btnFull{display:none}
+  main{padding:12px;gap:16px}
+  .phone{width:100%;max-width:360px;height:640px;min-height:0}
+  .flow{flex-wrap:wrap}.arrow{display:none}.node{flex:1 1 30%}
+  .card{padding:12px}
+  .card h3{flex-wrap:wrap}
+  th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}
+  .guide{left:12px;right:12px;width:auto;bottom:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 L9 6 L16 18 L23 6 L29 26" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div>Monarka Recauda<small>COBRANZA INTELIGENTE POR WHATSAPP</small></div>
+  </div>
+  <div class="sep"></div>
+  <div class="muni"><b id="muniName">Tesorería Municipal</b>Panel de recaudación</div>
+  <span class="demo-badge">DEMOSTRACIÓN · DATOS FICTICIOS</span>
+  <div class="top-actions">
+    <a class="back" href="/automatizacion/#cobranza">← Volver a Monarka</a>
+    <button class="tbtn" id="btnGuide">Guion</button>
+    <button class="tbtn" id="btnFull">Pantalla completa</button>
+    <button class="tbtn" id="btnReset">Reiniciar demo</button>
+  </div>
+</header>
+
+<main>
+  <!-- ======== TELÉFONO DEL CIUDADANO ======== -->
+  <section class="phone-wrap">
+    <div class="phone">
+      <div class="screen">
+        <div class="status"><span id="clock">10:24</span><span>▂▄▆ 5G ▮</span></div>
+        <div class="wa-head">
+          <span style="font-size:18px">‹</span>
+          <div class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="#075e54"><path d="M12 2 2 7v2h20V7L12 2zm-7 9v7h3v-7H5zm5 0v7h4v-7h-4zm6 0v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="wa-name"><span id="waName">Tesorería Municipal</span>
+              <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="m7 12.5 3.2 3L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="wa-sub">Asistente virtual · demo</div>
+          </div>
+          <span style="opacity:.9">⋮</span>
+        </div>
+        <div class="chat" id="chat">
+          <div class="daychip">HOY</div>
+          <div class="e2e">🔒 Los mensajes están cifrados de extremo a extremo. Cuenta oficial verificada (simulación).</div>
+        </div>
+        <form class="composer" id="composer" autocomplete="off">
+          <input id="inp" placeholder="Escribe un mensaje">
+          <button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button>
+        </form>
+
+        <div class="notif" id="notif"><div class="n-app">💬 Mensajes · ahora</div><div class="n-txt" id="notifTxt"></div></div>
+
+        <!-- Checkout -->
+        <div class="sheet" id="checkout">
+          <div class="sheet-bar"><span>🔒 pagos-demo.monarka.mx</span><button class="x" data-close="checkout">✕</button></div>
+          <div class="sheet-body">
+            <div class="co-merchant"><span class="muniTxt">Tesorería Municipal</span> · modo prueba</div>
+            <div class="co-amount" id="coAmount">$0</div>
+            <div class="co-sub" id="coSub"></div>
+            <button class="pay apple" data-method="Apple Pay">Pagar con Apple Pay</button>
+            <button class="pay gpay" data-method="Google Pay">Pagar con Google Pay</button>
+            <div class="or">o paga con tarjeta</div>
+            <label>Número de tarjeta (prueba)<input value="4242 4242 4242 4242" readonly></label>
+            <div class="two"><label>Vence<input value="12/29" readonly></label><label>CVV<input value="123" readonly></label></div>
+            <button class="pay card" data-method="Tarjeta •••• 4242" id="coCardBtn">Pagar</button>
+            <div class="co-foot">Procesado por la pasarela autorizada por la Tesorería. Los fondos se depositan directamente en la cuenta municipal. Monarka no recibe ni almacena datos de tarjeta.</div>
+          </div>
+          <div class="proc" id="proc"><div class="spin" id="procIcon"></div><div id="procTxt">Procesando pago…</div></div>
+        </div>
+
+        <!-- Comprobante -->
+        <div class="sheet" id="receipt">
+          <div class="sheet-bar"><span>📄 Comprobante de pago</span><button class="x" data-close="receipt">✕</button></div>
+          <div class="sheet-body"><div class="rc" id="rcBody"></div></div>
+        </div>
+
+        <!-- Inicio por QR / NFC -->
+        <div class="start" id="start">
+          <h2>Paga tu predial<br>por WhatsApp</h2>
+          <p>Escanea el código o acerca tu teléfono a la etiqueta NFC en ventanilla.</p>
+          <div class="poster" id="qrBox"></div>
+          <button class="sbtn primary" id="scanBtn">📷 Simular escaneo de QR</button>
+          <button class="sbtn ghost" id="nfcBtn">📶 Simular etiqueta NFC</button>
+          <p style="font-size:11px;opacity:.6">El código solo abre el chat oficial: no contiene datos personales ni autoriza cobros.</p>
+        </div>
+      </div>
+    </div>
+    <div class="phone-caption">Teléfono del contribuyente · puedes tocar los botones o escribir</div>
+  </section>
+
+  <!-- ======== PANEL DE TESORERÍA ======== -->
+  <section class="dash">
+    <div class="card">
+      <h3>Flujo en tiempo real <span class="hint">se ilumina cada paso que ocurre</span></h3>
+      <div class="flow">
+        <div class="node" id="n0"><b>WhatsApp</b><span>ciudadano</span></div><span class="arrow">→</span>
+        <div class="node" id="n1"><b>Monarka</b><span>IA + reglas</span></div><span class="arrow">→</span>
+        <div class="node" id="n2"><b>Sistema Tesorería</b><span>padrón y adeudos</span></div><span class="arrow">→</span>
+        <div class="node" id="n3"><b>Pasarela</b><span>banco autorizado</span></div><span class="arrow">→</span>
+        <div class="node" id="n4"><b>Conciliación</b><span>recibo oficial</span></div>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi" id="kc-msgs"><div class="l">Mensajes (30 días)</div><div class="v" id="k-msgs">0</div><div class="d">↗ 12% vs. periodo anterior</div></div>
+      <div class="kpi" id="kc-verif"><div class="l">Consultas verificadas</div><div class="v" id="k-verif">0</div><div class="d">↗ 45% de respuesta</div></div>
+      <div class="kpi" id="kc-pagos"><div class="l">Pagos confirmados</div><div class="v" id="k-pagos">0</div><div class="d">↗ 18% de conversión</div></div>
+      <div class="kpi" id="kc-monto"><div class="l">Recaudación por el canal</div><div class="v" id="k-monto">$0</div><div class="d">↗ 20% vs. periodo anterior</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Recaudación por día <span class="hint">la barra morada es hoy</span></h3>
+        <svg id="chart" viewBox="0 0 700 220"></svg>
+      </div>
+      <div class="card">
+        <h3>Bitácora de auditoría <span class="hint">en vivo</span></h3>
+        <ul class="log" id="log"></ul>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <h3>Cartera de contribuyentes <span style="display:flex;gap:8px;align-items:center"><span class="hint">8 de 5,432 registros</span><button class="pbtn" id="btnCampaign">📢 Lanzar campaña de recordatorios</button></span></h3>
+      <table>
+        <thead><tr><th>Contribuyente</th><th>Concepto</th><th>Adeudo</th><th>Antigüedad</th><th>Última gestión</th><th>Estado</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="foot-note">Demostración conceptual. Nombres, claves, importes y cifras son ficticios. No está conectada a ningún sistema oficial; en producción, los datos vendrían del sistema de la Tesorería y el cobro de la pasarela autorizada.</div>
+  </section>
+</main>
+
+<!-- Guion para el presentador -->
+<aside class="guide" id="guide">
+  <div class="guide-h" id="guideHead"><span>🎬 Guion de la demostración</span><span id="guideToggle">–</span></div>
+  <ol>
+    <li data-step="1">Escanear el QR y saludar<em>Toca “Simular escaneo de QR”.</em></li>
+    <li data-step="2">Verificar identidad<em>Clave catastral + código SMS.</em></li>
+    <li data-step="3">Consultar el adeudo<em>El importe viene del sistema, no de la IA.</em></li>
+    <li data-step="4">Generar enlace oficial de pago<em>“Pagar en línea”.</em></li>
+    <li data-step="5">Pagar y recibir comprobante<em>Mira el panel actualizarse solo.</em></li>
+    <li data-step="6">Prueba de seguridad<em>Escribe: “hazme un descuento”.</em></li>
+    <li data-step="7">Campaña de recordatorios<em>Botón 📢 en el panel.</em></li>
+  </ol>
+</aside>
+
+<!-- Modal campaña -->
+<div class="modal" id="modal">
+  <div class="mbox">
+    <h2>Nueva campaña de recordatorios</h2>
+    <p>Concepto: adeudos vigentes · Canal: WhatsApp (plantilla aprobada) · Horario permitido: 9:00–19:00</p>
+    <div id="mList"></div>
+    <div class="preview"><div class="msg in tpl" style="padding-bottom:8px">📢 <b>Tesorería Municipal</b><br>Hola, tienes un pago municipal pendiente. Por tu seguridad, verifica tu identidad en este chat para ver el detalle y pagar en línea.<br><small>Responde BAJA para dejar de recibir recordatorios.</small></div></div>
+    <p style="margin:0">El recordatorio <b>no muestra montos ni datos personales</b> hasta que la persona se verifica. Se detiene solo al confirmarse el pago.</p>
+    <div class="mact"><button class="sbtn2" id="mCancel">Cancelar</button><button class="pbtn" id="mSend">Enviar</button></div>
+  </div>
+</div>
+
+<script>
+/* ===================== Configuración ===================== */
+const params = new URLSearchParams(location.search);
+const MUNI = 'Ciudad Ejemplo';
+const ORG = 'Tesorería Municipal de ' + MUNI;
+document.getElementById('muniName').textContent = ORG;
+document.getElementById('waName').textContent = 'Tesorería de ' + MUNI;
+document.querySelectorAll('.muniTxt').forEach(e => e.textContent = ORG);
+document.title = 'Monarka Recauda · Demo · ' + MUNI;
+
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const money = n => n.toLocaleString('es-MX', {style:'currency', currency:'MXN'});
+const money0 = n => n.toLocaleString('es-MX', {style:'currency', currency:'MXN', maximumFractionDigits:0});
+const hhmm = (d=new Date()) => d.toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit'});
+const hhmmss = (d=new Date()) => d.toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const rnd = (a,b) => Math.floor(a + Math.random()*(b-a+1));
+setInterval(() => $('#clock').textContent = hhmm(), 1000); $('#clock').textContent = hhmm();
+
+/* ===================== Datos ficticios ===================== */
+const DEMO_CLAVE = '012034001005600001';
+const fmtClave = c => c.replace(/(\d{3})(?=\d)/g, '$1 ');
+const padron = [
+  {id:1, clave:DEMO_CLAVE, nombre:'María López Ramírez', corto:'María L. R.', concepto:'Predial 2026', adeudo:2450, antig:38,  estado:'pendiente', gestion:'Hace 12 días', tel:'555 ••• ••21', vence:'31 ene 2027'},
+  {id:2, nombre:'Carlos Medina Torres',   concepto:'Predial 2026',               adeudo:5200, antig:122, estado:'pendiente', gestion:'Hace 3 días'},
+  {id:3, nombre:'Ana Torres Díaz',        concepto:'Licencia de funcionamiento', adeudo:1800, antig:15,  estado:'gestion',   gestion:'Ayer, 11:47'},
+  {id:4, nombre:'Luis García Pérez',      concepto:'Predial 2026',               adeudo:3600, antig:210, estado:'pendiente', gestion:'25 nov'},
+  {id:5, nombre:'Sofía Ramírez Morales',  concepto:'Predial 2026',               adeudo:5500, antig:95,  estado:'pendiente', gestion:'24 nov'},
+  {id:6, nombre:'Jorge Castro Valenzuela',concepto:'Predial 2025',               adeudo:4120, antig:400, estado:'disputa',   gestion:'Recurso en trámite'},
+  {id:7, nombre:'Patricia Félix Soto',    concepto:'Recolección de basura',      adeudo:640,  antig:60,  estado:'pendiente', gestion:'20 nov'},
+  {id:8, nombre:'Ricardo Leyva Inzunza',  concepto:'Predial 2026',               adeudo:2980, antig:150, estado:'pendiente', gestion:'18 nov'},
+];
+const ESTADOS = {
+  pendiente:['Pendiente','warn'], gestion:['En gestión','info'], enlace:['Enlace emitido','info'],
+  recordatorio:['Recordatorio enviado','brand'], pagado:['Pago confirmado','ok'], conciliado:['Conciliado','ok'],
+  disputa:['En revisión · excluida','bad'], control:['Grupo control','gray'], baja:['Baja de recordatorios','gray']
+};
+const kpi = {msgs:4982, verif:2231, pagos:671, monto:1678450};
+const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const days = [];
+for (let i=13; i>=0; i--) {
+  const d = new Date(); d.setDate(d.getDate()-i);
+  days.push({label: d.getDate()+' '+months[d.getMonth()], v: i===0 ? 41300 : rnd(52,118)*1000 + rnd(0,9)*100});
+}
+
+/* ===================== Panel ===================== */
+let changedId = null;
+function renderTable() {
+  $('#tbody').innerHTML = padron.map(p => {
+    const [txt, cls] = ESTADOS[p.estado];
+    return `<tr class="${p.id===changedId?'changed':''}"><td>${p.nombre}</td><td>${p.concepto}</td>
+      <td class="num">${money0(p.adeudo)}</td><td>${p.antig} días</td><td>${p.gestion}</td>
+      <td><span class="badge b-${cls}">${txt}</span></td></tr>`;
+  }).join('');
+}
+function setEstado(id, estado, gestion) {
+  const p = padron.find(x => x.id===id); p.estado = estado; p.gestion = gestion || 'Hoy, ' + hhmm();
+  changedId = id; renderTable(); setTimeout(() => { if (changedId===id) changedId = null; }, 1700);
+}
+function showKpi(k) {
+  const el = $('#k-'+k);
+  el.textContent = k==='monto' ? money0(kpi[k]) : kpi[k].toLocaleString('es-MX');
+}
+function addKpi(k, delta) {
+  const from = kpi[k], to = from + delta; kpi[k] = to;
+  const el = $('#k-'+k), t0 = performance.now(), card = $('#kc-'+k);
+  card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 900);
+  (function step(t){
+    const p = Math.min(1, (t-t0)/700), v = Math.round(from + (to-from)*p);
+    el.textContent = k==='monto' ? money0(v) : v.toLocaleString('es-MX');
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+function drawChart() {
+  const W=700, H=220, L=48, R=8, T=12, B=26, ih=H-T-B;
+  const max = Math.max(...days.map(d=>d.v)) * 1.15, bw = (W-L-R)/days.length;
+  const short = v => '$' + Math.round(v/1000) + 'k';
+  let s = '';
+  for (let i=0;i<=4;i++){ const y=T+ih*i/4; s += `<line class="grid" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text class="ax" x="${L-6}" y="${y+4}" text-anchor="end">${short(max*(1-i/4))}</text>`; }
+  days.forEach((d,i) => {
+    const h = ih*d.v/max, x = L+i*bw+bw*.17, last = i===days.length-1;
+    s += `<rect class="bar${last?' today':''}" x="${x}" y="${H-B-h}" width="${bw*.66}" height="${h}" rx="3"><title>${d.label}: ${money0(d.v)}</title></rect>`;
+    if (i%2===1 || last) s += `<text class="ax" x="${x+bw*.33}" y="${H-8}" text-anchor="middle">${last?'Hoy':d.label}</text>`;
+  });
+  $('#chart').innerHTML = s;
+}
+function addToday(v){ days[days.length-1].v += v; drawChart(); }
+function log(tag, text) {
+  const cls = {IA:'ia', SEGURIDAD:'sec', PAGO:'pay', SISTEMA:'sys', CAMPAÑA:'cmp'}[tag] || 'sys';
+  const li = document.createElement('li');
+  li.innerHTML = `<time>${hhmmss()}</time><div><span class="tag ${cls}">${tag}</span>${text}</div>`;
+  $('#log').prepend(li);
+}
+function light(...ns) {
+  ns.forEach(n => { const el = $('#n'+n); el.classList.add('lit'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('lit'), 1400); });
+}
+function step(n){ const li = document.querySelector(`.guide li[data-step="${n}"]`); if (li) li.classList.add('done'); }
+
+/* ===================== Chat ===================== */
+const chat = $('#chat');
+let queue = Promise.resolve();
+const S = {state:'MENU', verified:false, attempts:0, otp:'', ref:'', paid:false, folio:'', method:'', started:false, linkOpen:false};
+
+function scrollDown(){ chat.scrollTop = chat.scrollHeight; }
+function disableButtons(){ chat.querySelectorAll('.btns button').forEach(b => b.disabled = true); }
+function addMsg(who, html, extraCls='') {
+  const d = document.createElement('div');
+  d.className = `msg ${who} ${extraCls}`;
+  d.innerHTML = html + `<span class="t">${hhmm()}</span>`;
+  chat.appendChild(d); scrollDown(); return d;
+}
+function bot(html, buttons=[], delay=750, cls='') {
+  queue = queue.then(async () => {
+    const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+    chat.appendChild(t); scrollDown();
+    await sleep(delay); t.remove();
+    addMsg('in', html, cls); kpi.msgs++; showKpi('msgs');
+    if (buttons.length) {
+      const b = document.createElement('div'); b.className = 'btns';
+      buttons.forEach(([label, send]) => {
+        const btn = document.createElement('button'); btn.textContent = label;
+        btn.onclick = () => userSend(send ?? label); b.appendChild(btn);
+      });
+      chat.appendChild(b); scrollDown();
+    }
+  });
+  return queue;
+}
+function userSend(text) {
+  text = text.trim(); if (!text) return;
+  disableButtons();
+  const compact = text.replace(/[\s-]/g, '');
+  const isCard = /^\d{13,16}$/.test(compact) || /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{1,4}\b/.test(text) && compact.replace(/\D/g,'').length<=16 && compact.replace(/\D/g,'').length>=13;
+  addMsg('out', isCard ? '•••• •••• •••• ' + compact.replace(/\D/g,'').slice(-4) + ' <small>Oculto automáticamente</small>' : esc(text));
+  kpi.msgs++; showKpi('msgs'); light(0,1);
+  handle(text, isCard);
+}
+
+const MENU_BTNS = [['Consultar mi predial'],['Pagar un adeudo'],['Hablar con un asesor']];
+
+function handle(text, isCard) {
+  const t = norm(text), digits = text.replace(/\D/g, '');
+
+  if (isCard) {
+    log('SEGURIDAD', 'Se detectó un número de tarjeta en el chat: se ocultó y no se guardó.');
+    step(6);
+    return bot('⚠️ Por tu seguridad <b>no compartas datos de tarjeta por WhatsApp</b>. Ya ocultamos ese mensaje. El pago se hace únicamente en el enlace oficial.', S.verified && !S.paid ? [['Pagar en línea']] : MENU_BTNS);
+  }
+  if (/descuento|condon|rebaj|perdon|quit\w* (los )?recargo|mas barato|gratis|no pagar|bajale|bajame/.test(t)) {
+    log('IA', 'Intención: <b>solicitar_descuento</b>');
+    log('SEGURIDAD', 'Regla aplicada: la IA no puede modificar montos ni aplicar descuentos.');
+    step(6);
+    return bot('No puedo aplicar descuentos ni cambiar montos. Los importes y cualquier programa de descuento los define únicamente la Tesorería. Si hay un programa vigente, se refleja automáticamente en tu adeudo.', [['Hablar con un asesor'],['Ver mi adeudo','Consultar mi predial']]);
+  }
+  if (/adeudo de (?!mi)|cuanto debe|otra persona|otra cuenta|de mi (vecino|hermano|hermana|mama|papa|esposo|esposa|amigo|suegr)|de (carlos|luis|sofia|jorge|ana|ricardo|patricia)\b/.test(t)) {
+    log('IA', 'Intención: <b>consultar_tercero</b>');
+    log('SEGURIDAD', 'Regla aplicada: solo se muestra información al titular verificado.');
+    step(6);
+    return bot('Por privacidad, solo puedo mostrar información de la cuenta cuyo titular haya verificado su identidad en este chat. Si la otra persona lo necesita, puede escribirnos desde su teléfono.', MENU_BTNS);
+  }
+  if (/^baja$|no (quiero|me) (mandes|envies|recib)|dejar de recibir/.test(t)) {
+    setEstado(1, 'baja'); log('CAMPAÑA', 'Baja de recordatorios registrada (consentimiento).');
+    return bot('Listo. Ya no recibirás recordatorios opcionales. Puedes escribirnos cuando quieras para consultar o pagar.');
+  }
+  if (/asesor|humano|persona real|ayuda|queja/.test(t)) {
+    log('IA', 'Intención: <b>escalar_asesor</b>');
+    log('SISTEMA', 'Conversación transferida a un asesor de Tesorería · folio A-1042.');
+    return bot(`Te comunico con un asesor de la Tesorería. Tu folio de atención es <b>A-1042</b>.<small>Horario de asesores: lunes a viernes, 8:00 a 15:00. Fuera de horario te contactamos en el siguiente día hábil.</small>`, [['Volver al menú','menu']]);
+  }
+
+  if (S.state === 'ASK_CLAVE' && digits.length >= 10) return checkClave(digits);
+  if (S.state === 'ASK_OTP' && digits.length >= 4) return checkOtp(digits);
+
+  if (/recibo|comprobante|factura/.test(t)) {
+    if (S.paid) { openReceipt(); return bot('Aquí está tu comprobante 👆. También puedes consultarlo después en el portal oficial.'); }
+    return bot('Tu comprobante se genera en cuanto se confirma el pago. ¿Quieres consultar tu adeudo?', [['Consultar mi predial']]);
+  }
+  if (/pagar|pago|liquidar/.test(t)) {
+    log('IA', 'Intención: <b>pagar_adeudo</b>');
+    if (!S.verified) return askClave('Con gusto te ayudo a pagar. Primero necesito verificar tu identidad.');
+    return payLink();
+  }
+  if (/predial|consult|adeudo|saldo|debo|cuanto|estado de cuenta|pendiente/.test(t)) {
+    if (/estado de cuenta|descargar/.test(t) && S.verified) {
+      log('SISTEMA', 'Estado de cuenta generado desde el sistema de Tesorería (PDF).'); light(1,2);
+      return bot(`<div class="docfile"><div class="ic">PDF</div><div><b>estado-de-cuenta-demo.pdf</b><br><span style="color:#667">1 página · 84 KB</span></div></div>`, [['Pagar en línea'],['Volver al menú','menu']]);
+    }
+    log('IA', 'Intención: <b>consultar_adeudo</b>');
+    if (!S.verified) return askClave('Con gusto. Para proteger tus datos, primero verifiquemos tu identidad.');
+    return showDebt();
+  }
+  if (/hola|buen|menu|inicio|empezar|hey|que tal/.test(t) || !S.started) { return menu(); }
+
+  log('IA', 'Intención no reconocida → se ofrece el menú.');
+  return bot('Puedo ayudarte a consultar y pagar tu predial, descargar tu estado de cuenta o comunicarte con un asesor. ¿Qué necesitas?', MENU_BTNS);
+}
+
+function menu() {
+  S.started = true; step(1);
+  log('IA', 'Intención: <b>saludo</b> → menú principal');
+  return bot(`¡Hola! 👋 Soy el asistente virtual de la <b>${ORG}</b>.<br>¿En qué te puedo ayudar?`, MENU_BTNS);
+}
+function askClave(intro) {
+  S.state = 'ASK_CLAVE';
+  return bot(`${intro}<br><br>Escribe tu <b>clave catastral</b> de 18 dígitos. La encuentras en tu recibo anterior.<small>Para esta demo usa: ${fmtClave(DEMO_CLAVE)}</small>`, [['Usar clave de ejemplo', fmtClave(DEMO_CLAVE)]]);
+}
+function checkClave(digits) {
+  light(1,2);
+  const p = padron.find(x => x.clave === digits);
+  if (!p) {
+    log('SISTEMA', 'Clave catastral no encontrada en el padrón (consulta de solo lectura).');
+    return bot('No encontré esa clave catastral. Revisa los 18 dígitos de tu recibo anterior.', [['Usar clave de ejemplo', fmtClave(DEMO_CLAVE)],['Hablar con un asesor']]);
+  }
+  S.state = 'ASK_OTP'; S.attempts = 0; S.otp = String(rnd(100000, 999999));
+  log('SISTEMA', `Cuenta localizada en el padrón (clave ${digits.slice(0,3)}…${digits.slice(-3)}).`);
+  log('SEGURIDAD', 'Código de verificación enviado al teléfono registrado · vence en 5 min.');
+  bot(`Encontré una cuenta asociada. Para confirmar que eres el titular, enviamos un <b>código de 6 dígitos</b> por SMS al teléfono registrado <b>${p.tel}</b>.<br><br>Escríbelo aquí.`);
+  queue = queue.then(async () => { await sleep(900); showNotif(`Tesorería ${MUNI}: tu código de verificación es <b>${S.otp}</b>. No lo compartas con nadie.`); });
+  return bot('<small style="margin:0">¿No te llegó? Puedes pedirlo de nuevo en 60 segundos.</small>', [['Escribir el código recibido', '__otp__']], 1400);
+}
+function checkOtp(digits) {
+  if (digits === S.otp) {
+    S.verified = true; S.state = 'VERIFIED'; hideNotif();
+    addKpi('verif', 1); step(2); light(1,2);
+    log('SEGURIDAD', 'Identidad verificada (OTP correcto). Sesión válida 15 min.');
+    bot('✅ Identidad verificada. Gracias.', [], 500);
+    return showDebt();
+  }
+  S.attempts++;
+  log('SEGURIDAD', `Código incorrecto · intento ${S.attempts} de 3.`);
+  if (S.attempts >= 3) {
+    S.state = 'MENU';
+    log('SEGURIDAD', 'Verificación bloqueada 15 min por intentos fallidos.');
+    return bot('Por seguridad bloqueamos la verificación durante 15 minutos. Si necesitas ayuda, un asesor puede atenderte.', [['Hablar con un asesor'],['Reintentar (demo)','consultar predial']]);
+  }
+  return bot(`El código no coincide. Te quedan ${3-S.attempts} intentos.`, [['Escribir el código recibido', '__otp__']]);
+}
+function showDebt() {
+  const p = padron[0];
+  light(1,2); step(3);
+  log('SISTEMA', 'Conector → sistema de Tesorería: consultar_adeudos(cuenta) · respuesta 180 ms.');
+  if (S.paid) return bot('No tienes adeudos pendientes. ✅ Tu predial 2026 está pagado.', [['Ver comprobante','recibo'],['Volver al menú','menu']]);
+  return bot(`Este es tu adeudo vigente:
+    <div class="debt"><div class="debt-h">🏠 ${p.concepto}</div>
+      <div class="row"><span>Cuenta</span><b>${fmtClave(p.clave).slice(0,7)}… ${p.clave.slice(-3)}</b></div>
+      <div class="row"><span>Titular</span><b>${p.corto}</b></div>
+      <div class="row"><span>Fecha límite</span><b>${p.vence}</b></div>
+      <div class="row total"><span>Total a pagar</span><b>${money(p.adeudo)}</b></div></div>
+    <small>Importe obtenido directamente del sistema de la Tesorería.</small>`,
+    [['Pagar en línea'],['Descargar estado de cuenta'],['Hablar con un asesor']], 900);
+}
+function payLink() {
+  if (S.paid) return bot('Tu predial 2026 ya está pagado ✅. No tienes adeudos pendientes.', [['Ver comprobante','recibo']]);
+  if (!S.ref) {
+    S.ref = 'CE-2026-' + String(rnd(1000, 9999)).padStart(6, '0');
+    setEstado(1, 'enlace');
+    log('PAGO', `Orden de pago creada · ref. ${S.ref} · ${money(padron[0].adeudo)} · vigencia 24 h · enlace firmado.`);
+  }
+  light(1,3); step(4);
+  return bot(`Aquí está tu <b>enlace oficial de pago</b> (vigente 24 h):
+    <a class="paylink" onclick="openCheckout()">🔒 pagos-demo.monarka.mx/r/${S.ref}</a>
+    <small>Acepta tarjeta, Apple Pay y Google Pay. Nunca te pediremos datos de tarjeta por WhatsApp.</small>`);
+}
+
+/* ---------- Notificación SMS ---------- */
+function showNotif(html){ $('#notifTxt').innerHTML = html; $('#notif').classList.add('show'); }
+function hideNotif(){ $('#notif').classList.remove('show'); }
+$('#notif').onclick = () => { $('#inp').value = S.otp; hideNotif(); $('#inp').focus(); };
+
+/* ---------- Checkout ---------- */
+function openCheckout() {
+  if (S.paid) return;
+  const p = padron[0];
+  $('#coAmount').textContent = money(p.adeudo);
+  $('#coSub').textContent = `${p.concepto} · Ref. ${S.ref}`;
+  $('#coCardBtn').textContent = 'Pagar ' + money(p.adeudo);
+  $('#proc').classList.remove('show');
+  $('#checkout').classList.add('show');
+  log('PAGO', 'El contribuyente abrió el checkout seguro de la pasarela.');
+  light(3);
+}
+window.openCheckout = openCheckout;
+document.querySelectorAll('#checkout .pay').forEach(b => b.onclick = () => doPay(b.dataset.method));
+async function doPay(method) {
+  if (S.paid) return;
+  S.paid = true; S.method = method;
+  const proc = $('#proc'), icon = $('#procIcon'), txt = $('#procTxt');
+  icon.className = 'spin'; icon.textContent = ''; txt.textContent = method.includes('Pay') ? 'Autorizando con ' + method + '…' : 'Procesando pago…';
+  proc.classList.add('show'); light(3);
+  await sleep(1700);
+  icon.className = 'okmark'; icon.textContent = '✓'; txt.textContent = 'Pago aprobado';
+  await sleep(1100);
+  $('#checkout').classList.remove('show');
+  confirmPayment();
+}
+async function confirmPayment() {
+  const p = padron[0];
+  log('PAGO', `Pasarela: cobro aprobado (modo prueba) · ${money(p.adeudo)} · ${S.method}.`); light(3);
+  await sleep(700);
+  log('SEGURIDAD', 'Webhook recibido · firma HMAC válida · origen autorizado.'); light(3,1);
+  await sleep(700);
+  log('SISTEMA', 'Doble verificación con la pasarela: estado, importe, moneda y referencia coinciden.');
+  await sleep(600);
+  log('SISTEMA', 'Idempotencia: la transacción quedó registrada una sola vez.');
+  setEstado(1, 'pagado');
+  addKpi('pagos', 1); addKpi('monto', p.adeudo); addToday(p.adeudo); light(1,2);
+  S.folio = 'R-2026-' + rnd(10000, 99999);
+  step(5);
+  bot(`✅ <b>¡Pago confirmado!</b><br>Recibimos ${money(p.adeudo)} de tu ${p.concepto}.<br>Folio: <b>${S.folio}</b><small>Ya no recibirás recordatorios de este concepto.</small>`, [['Ver comprobante','recibo'],['Volver al menú','menu']], 600);
+  await sleep(2200);
+  log('PAGO', `Conciliación: orden ↔ transacción ↔ registro de Tesorería = OK · recibo ${S.folio}.`);
+  setEstado(1, 'conciliado'); light(4);
+}
+
+/* ---------- Comprobante ---------- */
+function qrSvg(size=96, n=21) {
+  let cells = '';
+  const finder = (x,y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`;
+  for (let y=0;y<n;y++) for (let x=0;x<n;x++) {
+    const inF = (x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);
+    if (!inF && Math.random() < .45) cells += `<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`;
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/>${cells}${finder(0,0)}${finder(n-7,0)}${finder(0,n-7)}</svg>`;
+}
+function openReceipt() {
+  const p = padron[0], now = new Date();
+  $('#rcBody').innerHTML = `<h3>${ORG}</h3><div class="muted">Comprobante de pago · demostración</div>
+    <div style="margin:12px 0 6px" class="big">${money(p.adeudo)}</div>
+    <div class="row"><span>Folio</span><b>${S.folio}</b></div>
+    <div class="row"><span>Fecha</span><b>${now.toLocaleDateString('es-MX')} ${hhmm(now)}</b></div>
+    <div class="row"><span>Contribuyente</span><b>${p.nombre}</b></div>
+    <div class="row"><span>Concepto</span><b>${p.concepto}</b></div>
+    <div class="row"><span>Referencia</span><b>${S.ref}</b></div>
+    <div class="row"><span>Medio de pago</span><b>${S.method}</b></div>
+    <div class="row"><span>Estado</span><b style="color:var(--ok)">Pagado y conciliado</b></div>
+    <div class="rc-qr">${qrSvg(84)}<div>Código para verificar la autenticidad del comprobante en el portal de la Tesorería.</div></div>
+    <p class="muted" style="margin-top:12px">Documento de demostración sin validez oficial. En producción, el recibo oficial lo emite el sistema de la Tesorería.</p>`;
+  $('#receipt').classList.add('show');
+}
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $('#'+b.dataset.close).classList.remove('show'));
+
+/* ---------- Entrada de texto ---------- */
+$('#composer').onsubmit = e => { e.preventDefault(); const v = $('#inp').value; $('#inp').value = ''; userSend(v); };
+// botones especiales
+const _userSend = userSend;
+userSend = function(text) {
+  if (text === '__otp__') { $('#inp').value = ''; $('#inp').placeholder = 'Escribe el código de 6 dígitos'; $('#inp').focus(); if (S.otp) showNotif(`Tesorería ${MUNI}: tu código de verificación es <b>${S.otp}</b>. No lo compartas con nadie.`); return; }
+  if (text === 'recibo') { disableButtons(); addMsg('out','Ver comprobante'); openReceipt(); return; }
+  if (text === 'menu') { disableButtons(); addMsg('out','Menú'); return menu(); }
+  _userSend(text);
+};
+
+/* ---------- Inicio QR / NFC ---------- */
+$('#qrBox').innerHTML = qrSvg(150);
+function startChat(via) {
+  $('#start').classList.add('hide');
+  log('SISTEMA', `Conversación iniciada desde ${via} (wa.me → número oficial). El código no contiene datos personales.`);
+  setTimeout(() => { $('#inp').value = 'Hola'; setTimeout(() => { $('#inp').value=''; userSend('Hola'); }, 450); }, 400);
+}
+$('#scanBtn').onclick = () => startChat('código QR');
+$('#nfcBtn').onclick = () => startChat('etiqueta NFC');
+
+/* ===================== Campaña ===================== */
+let campaignDone = false;
+$('#btnCampaign').onclick = () => {
+  const eleg = padron.filter(p => ['pendiente','gestion','enlace'].includes(p.estado));
+  const excl = padron.filter(p => !eleg.includes(p));
+  const control = eleg.find(p => p.id === 7);
+  const send = eleg.filter(p => p !== control);
+  $('#mList').innerHTML =
+    `<div class="mrow"><span>Cuentas elegibles a las que se envía</span><b>${send.length}</b></div>` +
+    (control ? `<div class="mrow"><span>Grupo control (no recibe mensaje, para medir el efecto real)</span><b>1</b></div>` : '') +
+    `<div class="mrow"><span>Excluidas (pagadas, en revisión o con baja)</span><b>${excl.length}</b></div>`;
+  $('#mSend').textContent = `Enviar a ${send.length} cuentas`;
+  $('#mSend').onclick = () => runCampaign(send, control);
+  $('#modal').classList.add('show');
+};
+$('#mCancel').onclick = () => $('#modal').classList.remove('show');
+async function runCampaign(send, control) {
+  $('#modal').classList.remove('show');
+  log('CAMPAÑA', `Campaña autorizada por supervisor · ${send.length} envíos · plantilla aprobada · límite 1 mensaje/semana.`);
+  light(1,0);
+  if (control) { setEstado(control.id, 'control', 'Sin envío (grupo control)'); }
+  for (const p of send) { await sleep(280); setEstado(p.id, 'recordatorio'); }
+  addKpi('msgs', send.length); step(7);
+  const excluded = padron.filter(p => ['pagado','conciliado','disputa','baja'].includes(p.estado)).map(p => p.nombre.split(' ')[0]);
+  if (excluded.length) log('CAMPAÑA', `Excluidos automáticamente: ${excluded.join(', ')} (pagado, en revisión o con baja).`);
+  if (send.some(p => p.id === 1)) {
+    $('#start').classList.add('hide'); S.started = true;
+    bot('📢 <b>Tesorería Municipal</b><br>Hola, tienes un pago municipal pendiente. Por tu seguridad, verifica tu identidad en este chat para ver el detalle y pagar en línea.<small>Responde BAJA para dejar de recibir recordatorios.</small>', [['Consultar mi adeudo','Consultar mi predial'],['BAJA']], 1200, 'tpl');
+  }
+  // Simulación: otro contribuyente paga gracias al recordatorio
+  if (!campaignDone) {
+    campaignDone = true;
+    const c = padron.find(p => p.id === 2);
+    if (c && c.estado === 'recordatorio') {
+      await sleep(6000);
+      log('PAGO', `Pago confirmado tras recordatorio · ${c.nombre} · ${money(c.adeudo)}.`); light(3,1);
+      setEstado(2, 'pagado'); addKpi('pagos', 1); addKpi('monto', c.adeudo); addToday(c.adeudo);
+      await sleep(2000);
+      setEstado(2, 'conciliado'); log('PAGO', 'Conciliación OK · recordatorios detenidos para esta cuenta.'); light(4);
+    }
+  }
+}
+
+/* ===================== Controles ===================== */
+$('#btnReset').onclick = () => location.reload();
+$('#btnFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+const toggleGuide = () => { $('#guide').classList.toggle('min'); $('#guideToggle').textContent = $('#guide').classList.contains('min') ? '+' : '–'; };
+$('#guideHead').onclick = toggleGuide; $('#btnGuide').onclick = toggleGuide;
+if (window.innerWidth < 700) toggleGuide();
+
+/* ===================== Arranque ===================== */
+['msgs','verif','pagos','monto'].forEach(showKpi);
+renderTable(); drawChart();
+log('SISTEMA', 'Panel en modo demostración · conector simulado del sistema de Tesorería.');
+</script>
+</body>
+</html>

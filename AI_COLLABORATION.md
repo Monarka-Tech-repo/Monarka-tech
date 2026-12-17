@@ -69,6 +69,7 @@ Usar una fila por tarea. Una tarea solo puede tener un responsable activo.
 | M-009 | Alta | Versión en inglés del sitio (`/en`, `/en/studio`): diccionarios es/en, hreflang, sitemap bilingüe, selector de idioma | Claude | En revisión (Rubén revisa el tono del copy en inglés) | app/**, lib/i18n/**, lib/fonts.ts, components/sections/**, components/layout/**, components/effects/background-music.tsx | 2026-10-21 |
 | M-010 | Alta | Bot de WhatsApp que agenda llamadas de descubrimiento en Google Calendar (Cloudflare Worker + Claude) | Claude | En curso (código listo; falta que Rubén cree cuentas Meta/Google/Anthropic y despliegue) | whatsapp-bot/** | 2026-11-03 |
 | M-011 | Alta | Mejorar contenido del sitio: servicios, nosotros/equipo, trabajo/proyectos, contacto/FAQ | Claude | Pendiente (requiere información de Rubén) | lib/i18n/**, components/sections/** | 2026-11-03 |
+| M-012 | Media | Sección "Cobranza y pagos por WhatsApp" en /automatizacion (ES/EN) + demo interactivo genérico de Monarka Recauda en `/demos/cobranza-whatsapp/` | Claude | Terminada (push a main 2026-12-17) | components/sections/monarka-automation-sections.tsx, lib/i18n/{es,en}.ts, public/demos/cobranza-whatsapp/, public/assets/automation/ | 2026-12-17 |
 
 Estados permitidos: `Pendiente`, `En curso`, `Bloqueada`, `En revisión`, `Terminada`.
 
@@ -194,6 +195,17 @@ Añadir handoffs activos arriba de los anteriores usando este formato:
 - Riesgos/preguntas: Contenido pendiente en Services, CATA FAQ/Terms/Support/Delete-Account y Legal Terms — necesita copy real de Rubén (no se inventó nada). Confirmar con Rubén si quiere que Codex o Claude redacten un primer borrador de Términos de Servicio o si eso lo maneja él/asesoría legal directamente.
 
 ## 10. Bitácora
+
+## 2026-12-17 — Claude — Demo de cobranza por WhatsApp en Automatización (M-012)
+
+- Bloque `#cobranza` dentro de la sección oscura del agente ("Un agente que nunca duerme", `#demo`) en `/automatizacion` y `/en/automatizacion`, debajo del chat de ejemplo. Rubén pidió integrarlo ahí en lugar de dejarlo como sección aparte. Incluye 4 pasos (identifica, consulta, cobra, concilia), una captura que enlaza al demo, el botón "Abrir demo interactivo", una nota de seguridad (la IA no decide montos) y 5 sectores donde aplica. Textos en `lib/i18n/{es,en}.ts` (`automationPage.collections`). Imagen en `public/assets/automation/cobranza-demo.webp` (102 KB).
+- El demo `public/demos/cobranza-whatsapp/index.html` es un **archivo generado**: la fuente es `F:/MONARKA/Monarka Recauda/demo/index.html` y se regenera con `node "F:/MONARKA/Monarka Recauda/scripts/build-public-demo.mjs"`. La copia pública fija la ciudad ficticia "Ciudad Ejemplo", quita el parámetro `?municipio=`, lleva `noindex` y un enlace "← Volver a Monarka". El script falla si queda alguna mención de Ahome. No editar la copia a mano.
+- No toqué los cambios sin commit de Codex (Hardware, sitemap) que ya estaban en `es.ts`/`en.ts`.
+- Verificación: ESLint limpio en los archivos editados; `npm run build` exitoso (18 rutas); `out/demos/cobranza-whatsapp/` exportado, y las 4 URLs responden 200 en un servidor local. Revisé visualmente la sección en ES a 1440 px con el HTML pre-renderizado. El demo se probó de punta a punta en Chrome headless (escaneo → OTP → pago → conciliación → campaña), sin errores JS, y el layout móvil a 500 px no tiene desbordamiento horizontal.
+- Limitaciones: en Chrome headless local la pantalla de carga no se quita (pasa también en `/apps`, que no cambié, y con `next dev`); en monarka.tech sí carga. Además `/automatizacion` ya tenía en producción el error de hidratación React #418 antes de este cambio; no se investigó. El demo está solo en español. No se revisó la sección EN en móvil con JS.
+- Por pedido de Rubén hice commit solo de estos archivos y push a `main`. Los cambios de Hardware de Codex siguen sin commit e intactos: sus líneas en `es.ts`/`en.ts`, `sitemap.ts` y su entrada del log.
+- **Status:** done
+- **Left off:** se publicó con el push a `main`. Falta comprobar monarka.tech/automatizacion/#cobranza cuando Cloudflare termine el deploy. Codex todavía tiene que hacer commit de sus cambios de Hardware.
 
 ### 2026-11-20 — Claude (2) — /studio: fuera el texto de "Aprendiendo Unity"
 

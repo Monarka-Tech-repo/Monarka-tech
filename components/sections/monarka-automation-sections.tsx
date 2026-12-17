@@ -1,4 +1,5 @@
-import { Bot, Check, CreditCard, Workflow } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Bot, Check, CreditCard, ShieldCheck, Workflow } from "lucide-react";
 import { RevealOnScroll } from "@/components/effects/reveal-on-scroll";
 import { StripeWarp } from "@/components/effects/stripe-warp";
 import { HalftoneTexture } from "@/components/effects/halftone-texture";
@@ -106,6 +107,70 @@ export function MonarkaAutomationSections({ locale }: { locale: Locale }) {
             <AgentChatDemo t={t.demo} />
           </RevealOnScroll>
         </div>
+          <div id="cobranza" className="relative mx-auto mt-28 max-w-[1600px] scroll-mt-24 border-t border-white/10 pt-20 md:mt-36 md:pt-28">
+            <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
+              <RevealOnScroll>
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#72aaff]">{t.collections.eyebrow}</p>
+                <h3 className="text-[clamp(2.4rem,4.5vw,4.5rem)] font-medium leading-[0.95] tracking-[-0.055em]">{t.collections.title}</h3>
+                <p className="mt-6 max-w-xl text-lg leading-8 text-white/60">{t.collections.body}</p>
+                <ol className="mt-10 space-y-6 border-t border-white/10 pt-8">
+                  {t.collections.steps.map(([title, body], i) => (
+                    <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-3">
+                      <span className="text-sm font-semibold text-[#72aaff]">{String(i + 1).padStart(2, "0")}</span>
+                      <div>
+                        <h4 className="text-xl font-medium tracking-[-0.02em]">{title}</h4>
+                        <p className="mt-1 text-base leading-7 text-white/60">{body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </RevealOnScroll>
+              <RevealOnScroll delay={0.15}>
+                <a
+                  href="/demos/cobranza-whatsapp/"
+                  target="_blank"
+                  rel="noopener"
+                  className="group block overflow-hidden rounded-[1.5rem] border border-white/15 bg-[#14132b] shadow-[0_30px_80px_-30px_rgba(61,139,255,0.45)] transition-transform hover:-translate-y-1"
+                >
+                  <Image
+                    src="/assets/automation/cobranza-demo.webp"
+                    alt={t.collections.imageAlt}
+                    width={1440}
+                    height={860}
+                    sizes="(min-width: 1024px) 55vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                </a>
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <a
+                    href="/demos/cobranza-whatsapp/"
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#090909] transition-colors hover:bg-[#3d8bff] hover:text-white"
+                  >
+                    {t.collections.cta}
+                    <ArrowUpRight aria-hidden className="size-4" />
+                  </a>
+                  <span className="text-sm text-white/45">{t.collections.note}</span>
+                </div>
+                <p className="mt-8 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-5 text-sm leading-6 text-white/70">
+                  <ShieldCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-[#72aaff]" />
+                  {t.collections.safeguard}
+                </p>
+              </RevealOnScroll>
+            </div>
+            <RevealOnScroll className="mt-20">
+              <h4 className="mb-6 text-2xl font-medium tracking-[-0.03em]">{t.collections.appliesTitle}</h4>
+              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                {t.collections.applies.map(([name, body]) => (
+                  <li key={name} className="rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-6">
+                    <p className="text-lg font-medium tracking-[-0.02em]">{name}</p>
+                    <p className="mt-2 text-sm leading-6 text-white/55">{body}</p>
+                  </li>
+                ))}
+              </ul>
+            </RevealOnScroll>
+          </div>
       </section>
 
       <section id="use-cases" className="relative overflow-hidden bg-[#3d8bff] px-5 py-24 text-black md:px-10 md:py-36">
