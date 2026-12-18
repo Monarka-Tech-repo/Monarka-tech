@@ -211,7 +211,7 @@ tr.changed td{animation:rowflash 1.6s}
     <div>Monarka Recauda<small>COBRANZA INTELIGENTE POR WHATSAPP</small></div>
   </div>
   <div class="sep"></div>
-  <div class="muni"><b id="muniName">Tesorería Municipal</b>Panel de recaudación</div>
+  <div class="muni"><b id="muniName">Tu organización</b>Panel de recaudación</div>
   <span class="demo-badge">DEMOSTRACIÓN · DATOS FICTICIOS</span>
   <div class="top-actions">
     <a class="back" href="/automatizacion/#cobranza">← Volver a Monarka</a>
@@ -231,7 +231,7 @@ tr.changed td{animation:rowflash 1.6s}
           <span style="font-size:18px">‹</span>
           <div class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="#075e54"><path d="M12 2 2 7v2h20V7L12 2zm-7 9v7h3v-7H5zm5 0v7h4v-7h-4zm6 0v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg></div>
           <div style="flex:1;min-width:0">
-            <div class="wa-name"><span id="waName">Tesorería Municipal</span>
+            <div class="wa-name"><span id="waName">Tu organización</span>
               <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="m7 12.5 3.2 3L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
             <div class="wa-sub">Asistente virtual · demo</div>
           </div>
@@ -252,7 +252,7 @@ tr.changed td{animation:rowflash 1.6s}
         <div class="sheet" id="checkout">
           <div class="sheet-bar"><span>🔒 pagos-demo.monarka.mx</span><button class="x" data-close="checkout">✕</button></div>
           <div class="sheet-body">
-            <div class="co-merchant"><span class="muniTxt">Tesorería Municipal</span> · modo prueba</div>
+            <div class="co-merchant"><span class="muniTxt">Tu organización</span> · modo prueba</div>
             <div class="co-amount" id="coAmount">$0</div>
             <div class="co-sub" id="coSub"></div>
             <button class="pay apple" data-method="Apple Pay">Pagar con Apple Pay</button>
@@ -261,7 +261,7 @@ tr.changed td{animation:rowflash 1.6s}
             <label>Número de tarjeta (prueba)<input value="4242 4242 4242 4242" readonly></label>
             <div class="two"><label>Vence<input value="12/29" readonly></label><label>CVV<input value="123" readonly></label></div>
             <button class="pay card" data-method="Tarjeta •••• 4242" id="coCardBtn">Pagar</button>
-            <div class="co-foot">Procesado por la pasarela autorizada por la Tesorería. Los fondos se depositan directamente en la cuenta municipal. Monarka no recibe ni almacena datos de tarjeta.</div>
+            <div class="co-foot">Procesado por la pasarela autorizada por tu organización. Los fondos se depositan directamente en la cuenta municipal. Monarka no recibe ni almacena datos de tarjeta.</div>
           </div>
           <div class="proc" id="proc"><div class="spin" id="procIcon"></div><div id="procTxt">Procesando pago…</div></div>
         </div>
@@ -286,14 +286,14 @@ tr.changed td{animation:rowflash 1.6s}
     <div class="phone-caption">Teléfono del contribuyente · puedes tocar los botones o escribir</div>
   </section>
 
-  <!-- ======== PANEL DE TESORERÍA ======== -->
+  <!-- ======== PANEL DE COBRANZA ======== -->
   <section class="dash">
     <div class="card">
       <h3>Flujo en tiempo real <span class="hint">se ilumina cada paso que ocurre</span></h3>
       <div class="flow">
         <div class="node" id="n0"><b>WhatsApp</b><span>ciudadano</span></div><span class="arrow">→</span>
         <div class="node" id="n1"><b>Monarka</b><span>IA + reglas</span></div><span class="arrow">→</span>
-        <div class="node" id="n2"><b>Sistema Tesorería</b><span>padrón y adeudos</span></div><span class="arrow">→</span>
+        <div class="node" id="n2"><b>Tu sistema</b><span>clientes y adeudos</span></div><span class="arrow">→</span>
         <div class="node" id="n3"><b>Pasarela</b><span>banco autorizado</span></div><span class="arrow">→</span>
         <div class="node" id="n4"><b>Conciliación</b><span>recibo oficial</span></div>
       </div>
@@ -324,7 +324,7 @@ tr.changed td{animation:rowflash 1.6s}
         <tbody id="tbody"></tbody>
       </table>
     </div>
-    <div class="foot-note">Demostración conceptual. Nombres, claves, importes y cifras son ficticios. No está conectada a ningún sistema oficial; en producción, los datos vendrían del sistema de la Tesorería y el cobro de la pasarela autorizada.</div>
+    <div class="foot-note">Demostración conceptual. Nombres, claves, importes y cifras son ficticios. No está conectada a ningún sistema oficial; en producción, los datos vendrían del sistema de tu organización y el cobro de la pasarela autorizada.</div>
   </section>
 </main>
 
@@ -348,7 +348,7 @@ tr.changed td{animation:rowflash 1.6s}
     <h2>Nueva campaña de recordatorios</h2>
     <p>Concepto: adeudos vigentes · Canal: WhatsApp (plantilla aprobada) · Horario permitido: 9:00–19:00</p>
     <div id="mList"></div>
-    <div class="preview"><div class="msg in tpl" style="padding-bottom:8px">📢 <b>Tesorería Municipal</b><br>Hola, tienes un pago municipal pendiente. Por tu seguridad, verifica tu identidad en este chat para ver el detalle y pagar en línea.<br><small>Responde BAJA para dejar de recibir recordatorios.</small></div></div>
+    <div class="preview"><div class="msg in tpl" style="padding-bottom:8px">📢 <b>Recordatorio de pago</b><br>Hola, tienes un pago pendiente. Por tu seguridad, verifica tu identidad en este chat para ver el detalle y pagar en línea.<br><small>Responde BAJA para dejar de recibir recordatorios.</small></div></div>
     <p style="margin:0">El recordatorio <b>no muestra montos ni datos personales</b> hasta que la persona se verifica. Se detiene solo al confirmarse el pago.</p>
     <div class="mact"><button class="sbtn2" id="mCancel">Cancelar</button><button class="pbtn" id="mSend">Enviar</button></div>
   </div>
@@ -357,12 +357,12 @@ tr.changed td{animation:rowflash 1.6s}
 <script>
 /* ===================== Configuración ===================== */
 const params = new URLSearchParams(location.search);
-const MUNI = 'Ciudad Ejemplo';
-const ORG = 'Tesorería Municipal de ' + MUNI;
+const MUNI = 'Demo';
+const ORG = 'Tu organización';
 document.getElementById('muniName').textContent = ORG;
-document.getElementById('waName').textContent = 'Tesorería de ' + MUNI;
+document.getElementById('waName').textContent = ORG;
 document.querySelectorAll('.muniTxt').forEach(e => e.textContent = ORG);
-document.title = 'Monarka Recauda · Demo · ' + MUNI;
+document.title = 'Monarka Recauda · Demo';
 
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -508,7 +508,7 @@ function handle(text, isCard) {
     log('IA', 'Intención: <b>solicitar_descuento</b>');
     log('SEGURIDAD', 'Regla aplicada: la IA no puede modificar montos ni aplicar descuentos.');
     step(6);
-    return bot('No puedo aplicar descuentos ni cambiar montos. Los importes y cualquier programa de descuento los define únicamente la Tesorería. Si hay un programa vigente, se refleja automáticamente en tu adeudo.', [['Hablar con un asesor'],['Ver mi adeudo','Consultar mi predial']]);
+    return bot('No puedo aplicar descuentos ni cambiar montos. Los importes y cualquier programa de descuento los define únicamente tu organización. Si hay un programa vigente, se refleja automáticamente en tu adeudo.', [['Hablar con un asesor'],['Ver mi adeudo','Consultar mi predial']]);
   }
   if (/adeudo de (?!mi)|cuanto debe|otra persona|otra cuenta|de mi (vecino|hermano|hermana|mama|papa|esposo|esposa|amigo|suegr)|de (carlos|luis|sofia|jorge|ana|ricardo|patricia)\b/.test(t)) {
     log('IA', 'Intención: <b>consultar_tercero</b>');
@@ -522,8 +522,8 @@ function handle(text, isCard) {
   }
   if (/asesor|humano|persona real|ayuda|queja/.test(t)) {
     log('IA', 'Intención: <b>escalar_asesor</b>');
-    log('SISTEMA', 'Conversación transferida a un asesor de Tesorería · folio A-1042.');
-    return bot(`Te comunico con un asesor de la Tesorería. Tu folio de atención es <b>A-1042</b>.<small>Horario de asesores: lunes a viernes, 8:00 a 15:00. Fuera de horario te contactamos en el siguiente día hábil.</small>`, [['Volver al menú','menu']]);
+    log('SISTEMA', 'Conversación transferida a un asesor de tu organización · folio A-1042.');
+    return bot(`Te comunico con un asesor de tu organización. Tu folio de atención es <b>A-1042</b>.<small>Horario de asesores: lunes a viernes, 8:00 a 15:00. Fuera de horario te contactamos en el siguiente día hábil.</small>`, [['Volver al menú','menu']]);
   }
 
   if (S.state === 'ASK_CLAVE' && digits.length >= 10) return checkClave(digits);
@@ -540,7 +540,7 @@ function handle(text, isCard) {
   }
   if (/predial|consult|adeudo|saldo|debo|cuanto|estado de cuenta|pendiente/.test(t)) {
     if (/estado de cuenta|descargar/.test(t) && S.verified) {
-      log('SISTEMA', 'Estado de cuenta generado desde el sistema de Tesorería (PDF).'); light(1,2);
+      log('SISTEMA', 'Estado de cuenta generado desde el sistema de tu organización (PDF).'); light(1,2);
       return bot(`<div class="docfile"><div class="ic">PDF</div><div><b>estado-de-cuenta-demo.pdf</b><br><span style="color:#667">1 página · 84 KB</span></div></div>`, [['Pagar en línea'],['Volver al menú','menu']]);
     }
     log('IA', 'Intención: <b>consultar_adeudo</b>');
@@ -556,7 +556,7 @@ function handle(text, isCard) {
 function menu() {
   S.started = true; step(1);
   log('IA', 'Intención: <b>saludo</b> → menú principal');
-  return bot(`¡Hola! 👋 Soy el asistente virtual de la <b>${ORG}</b>.<br>¿En qué te puedo ayudar?`, MENU_BTNS);
+  return bot(`¡Hola! 👋 Soy el asistente virtual de <b>tu organización</b>.<br>¿En qué te puedo ayudar?`, MENU_BTNS);
 }
 function askClave(intro) {
   S.state = 'ASK_CLAVE';
@@ -573,7 +573,7 @@ function checkClave(digits) {
   log('SISTEMA', `Cuenta localizada en el padrón (clave ${digits.slice(0,3)}…${digits.slice(-3)}).`);
   log('SEGURIDAD', 'Código de verificación enviado al teléfono registrado · vence en 5 min.');
   bot(`Encontré una cuenta asociada. Para confirmar que eres el titular, enviamos un <b>código de 6 dígitos</b> por SMS al teléfono registrado <b>${p.tel}</b>.<br><br>Escríbelo aquí.`);
-  queue = queue.then(async () => { await sleep(900); showNotif(`Tesorería ${MUNI}: tu código de verificación es <b>${S.otp}</b>. No lo compartas con nadie.`); });
+  queue = queue.then(async () => { await sleep(900); showNotif(`Tu código de verificación es <b>${S.otp}</b>. No lo compartas con nadie.`); });
   return bot('<small style="margin:0">¿No te llegó? Puedes pedirlo de nuevo en 60 segundos.</small>', [['Escribir el código recibido', '__otp__']], 1400);
 }
 function checkOtp(digits) {
@@ -596,7 +596,7 @@ function checkOtp(digits) {
 function showDebt() {
   const p = padron[0];
   light(1,2); step(3);
-  log('SISTEMA', 'Conector → sistema de Tesorería: consultar_adeudos(cuenta) · respuesta 180 ms.');
+  log('SISTEMA', 'Conector → sistema de tu organización: consultar_adeudos(cuenta) · respuesta 180 ms.');
   if (S.paid) return bot('No tienes adeudos pendientes. ✅ Tu predial 2026 está pagado.', [['Ver comprobante','recibo'],['Volver al menú','menu']]);
   return bot(`Este es tu adeudo vigente:
     <div class="debt"><div class="debt-h">🏠 ${p.concepto}</div>
@@ -604,7 +604,7 @@ function showDebt() {
       <div class="row"><span>Titular</span><b>${p.corto}</b></div>
       <div class="row"><span>Fecha límite</span><b>${p.vence}</b></div>
       <div class="row total"><span>Total a pagar</span><b>${money(p.adeudo)}</b></div></div>
-    <small>Importe obtenido directamente del sistema de la Tesorería.</small>`,
+    <small>Importe obtenido directamente del sistema de tu organización.</small>`,
     [['Pagar en línea'],['Descargar estado de cuenta'],['Hablar con un asesor']], 900);
 }
 function payLink() {
@@ -666,7 +666,7 @@ async function confirmPayment() {
   step(5);
   bot(`✅ <b>¡Pago confirmado!</b><br>Recibimos ${money(p.adeudo)} de tu ${p.concepto}.<br>Folio: <b>${S.folio}</b><small>Ya no recibirás recordatorios de este concepto.</small>`, [['Ver comprobante','recibo'],['Volver al menú','menu']], 600);
   await sleep(2200);
-  log('PAGO', `Conciliación: orden ↔ transacción ↔ registro de Tesorería = OK · recibo ${S.folio}.`);
+  log('PAGO', `Conciliación: orden ↔ transacción ↔ registro de tu organización = OK · recibo ${S.folio}.`);
   setEstado(1, 'conciliado'); light(4);
 }
 
@@ -691,8 +691,8 @@ function openReceipt() {
     <div class="row"><span>Referencia</span><b>${S.ref}</b></div>
     <div class="row"><span>Medio de pago</span><b>${S.method}</b></div>
     <div class="row"><span>Estado</span><b style="color:var(--ok)">Pagado y conciliado</b></div>
-    <div class="rc-qr">${qrSvg(84)}<div>Código para verificar la autenticidad del comprobante en el portal de la Tesorería.</div></div>
-    <p class="muted" style="margin-top:12px">Documento de demostración sin validez oficial. En producción, el recibo oficial lo emite el sistema de la Tesorería.</p>`;
+    <div class="rc-qr">${qrSvg(84)}<div>Código para verificar la autenticidad del comprobante en el portal de tu organización.</div></div>
+    <p class="muted" style="margin-top:12px">Documento de demostración sin validez oficial. En producción, el recibo oficial lo emite el sistema de tu organización.</p>`;
   $('#receipt').classList.add('show');
 }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $('#'+b.dataset.close).classList.remove('show'));
@@ -702,7 +702,7 @@ $('#composer').onsubmit = e => { e.preventDefault(); const v = $('#inp').value; 
 // botones especiales
 const _userSend = userSend;
 userSend = function(text) {
-  if (text === '__otp__') { $('#inp').value = ''; $('#inp').placeholder = 'Escribe el código de 6 dígitos'; $('#inp').focus(); if (S.otp) showNotif(`Tesorería ${MUNI}: tu código de verificación es <b>${S.otp}</b>. No lo compartas con nadie.`); return; }
+  if (text === '__otp__') { $('#inp').value = ''; $('#inp').placeholder = 'Escribe el código de 6 dígitos'; $('#inp').focus(); if (S.otp) showNotif(`Tu código de verificación es <b>${S.otp}</b>. No lo compartas con nadie.`); return; }
   if (text === 'recibo') { disableButtons(); addMsg('out','Ver comprobante'); openReceipt(); return; }
   if (text === 'menu') { disableButtons(); addMsg('out','Menú'); return menu(); }
   _userSend(text);
@@ -745,7 +745,7 @@ async function runCampaign(send, control) {
   if (excluded.length) log('CAMPAÑA', `Excluidos automáticamente: ${excluded.join(', ')} (pagado, en revisión o con baja).`);
   if (send.some(p => p.id === 1)) {
     $('#start').classList.add('hide'); S.started = true;
-    bot('📢 <b>Tesorería Municipal</b><br>Hola, tienes un pago municipal pendiente. Por tu seguridad, verifica tu identidad en este chat para ver el detalle y pagar en línea.<small>Responde BAJA para dejar de recibir recordatorios.</small>', [['Consultar mi adeudo','Consultar mi predial'],['BAJA']], 1200, 'tpl');
+    bot('📢 <b>Recordatorio de pago</b><br>Hola, tienes un pago pendiente. Por tu seguridad, verifica tu identidad en este chat para ver el detalle y pagar en línea.<small>Responde BAJA para dejar de recibir recordatorios.</small>', [['Consultar mi adeudo','Consultar mi predial'],['BAJA']], 1200, 'tpl');
   }
   // Simulación: otro contribuyente paga gracias al recordatorio
   if (!campaignDone) {
@@ -771,7 +771,7 @@ if (window.innerWidth < 700) toggleGuide();
 /* ===================== Arranque ===================== */
 ['msgs','verif','pagos','monto'].forEach(showKpi);
 renderTable(); drawChart();
-log('SISTEMA', 'Panel en modo demostración · conector simulado del sistema de Tesorería.');
+log('SISTEMA', 'Panel en modo demostración · conector simulado del sistema de tu organización.');
 </script>
 </body>
 </html>
